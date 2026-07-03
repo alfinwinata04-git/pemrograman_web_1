@@ -10,7 +10,7 @@
         table { border-collapse: collapse; width: 100%; margin-top: 20px; }
         th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
         th { background-color: #f2f2f2; }
-       .aksi-btn { margin-right: 5px; cursor: pointer; }
+   .aksi-btn { margin-right: 5px; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -24,19 +24,15 @@
 <input type="text" id="nama"><br>
 
 <label>Jurusan:</label><br>
-<select id="jurusan">
+<select id="jurusan" onchange="updateFakultas()">
     <option value="">Pilih Jurusan</option>
-    <option value="Informatika">Informatika</option>
+    <option value="Teknik Informatika">Teknik Informatika</option>
     <option value="Sistem Informasi">Sistem Informasi</option>
-    <option value="Teknik Elektro">Teknik Elektro</option>
 </select><br>
 
 <label>Fakultas:</label><br>
 <select id="fakultas">
-    <option value="">Pilih Fakultas</option>
-    <option value="FST">FST</option>
-    <option value="FEB">FEB</option>
-    <option value="FISIP">FISIP</option>
+    <option value="">Pilih Jurusan Dulu</option>
 </select><br>
 
 <button onclick="tambahMahasiswa()">Tambah Mahasiswa</button>
@@ -59,6 +55,25 @@
 <script>
     let dataMahasiswa = [];
     let editIndex = -1;
+
+    // Data fakultas sesuai jurusan
+    const dataFakultas = {
+        "Teknik Informatika": ["Fakultas Ilkom", "Fakultas TI", "Fakultas Sains dan Teknologi"],
+        "Sistem Informasi": ["Fakultas Ilkom", "Fakultas TI", "Fakultas Sains dan Teknologi"]
+    };
+
+    function updateFakultas() {
+        let jurusan = document.getElementById("jurusan").value;
+        let fakultasSelect = document.getElementById("fakultas");
+        
+        fakultasSelect.innerHTML = '<option value="">Pilih Fakultas</option>';
+        
+        if(jurusan && dataFakultas[jurusan]) {
+            dataFakultas[jurusan].forEach(fak => {
+                fakultasSelect.innerHTML += `<option value="${fak}">${fak}</option>`;
+            });
+        }
+    }
 
     function tampilkanTabel() {
         let tbody = document.getElementById("tabelMahasiswa");
@@ -102,6 +117,7 @@
         document.getElementById("nim").value = mhs.nim;
         document.getElementById("nama").value = mhs.nama;
         document.getElementById("jurusan").value = mhs.jurusan;
+        updateFakultas();
         document.getElementById("fakultas").value = mhs.fakultas;
     }
 
@@ -132,7 +148,7 @@
         document.getElementById("nim").value = "";
         document.getElementById("nama").value = "";
         document.getElementById("jurusan").value = "";
-        document.getElementById("fakultas").value = "";
+        document.getElementById("fakultas").innerHTML = '<option value="">Pilih Jurusan Dulu</option>';
     }
 </script>
 
